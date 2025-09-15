@@ -1,0 +1,79 @@
+﻿@using Pharm.Models.ViewModels
+@model WashingSetVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="WashingSet.Id" hidden />
+    <input asp-for="WashingSet.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.Name" class="control-label"></label>
+                <input asp-for="WashingSet.Name" class="form-control" />
+                <span asp-validation-for="WashingSet.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.Price" class="control-label"></label>
+                <input asp-for="WashingSet.Price" class="form-control" />
+                <span asp-validation-for="WashingSet.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.CountryCategoryId" class="control-label"></label>
+                <select asp-for="WashingSet.CountryCategoryId" asp-items="@Model.CountryCategoryList" class="form-control"></select>
+                <span asp-validation-for="WashingSet.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.BrandId" class="control-label"></label>
+                <select asp-for="WashingSet.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="WashingSet.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.NumberCategoryId" class="control-label"></label>
+                <select asp-for="WashingSet.NumberCategoryId" asp-items="@Model.NumberCategoryList" class="form-control"></select>
+                <span asp-validation-for="WashingSet.NumberCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/WashingSet/@Model.WashingSet.Image" alt="تصویر پیپت شستشو" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.Guide" class="control-label"></label>
+                <textarea rows="3" asp-for="WashingSet.Guide" class="form-control"></textarea>
+                <span asp-validation-for="WashingSet.Guide" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="WashingSet.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="WashingSet.Description" class="form-control"></textarea>
+                <span asp-validation-for="WashingSet.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.WashingSet.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

@@ -1,0 +1,93 @@
+﻿@using Pharm.Models.ViewModels
+@model UrostomBagVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="UrostomBag.Id" hidden />
+    <input asp-for="UrostomBag.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.Name" class="control-label"></label>
+                <input asp-for="UrostomBag.Name" class="form-control" />
+                <span asp-validation-for="UrostomBag.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.Price" class="control-label"></label>
+                <input asp-for="UrostomBag.Price" class="form-control" />
+                <span asp-validation-for="UrostomBag.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.CountryCategoryId" class="control-label"></label>
+                <select asp-for="UrostomBag.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="UrostomBag.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.Number" class="control-label"></label>
+                <input asp-for="UrostomBag.Number" class="form-control" />
+                <span asp-validation-for="UrostomBag.Number" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.BrandId" class="control-label"></label>
+                <select asp-for="UrostomBag.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="UrostomBag.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.UrostomBagCategoryId" class="control-label"></label>
+                <select asp-for="UrostomBag.UrostomBagCategoryId" asp-items="@Model.UrostomBagCategoryList" class="form-control"></select>
+                <span asp-validation-for="UrostomBag.UrostomBagCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.ColorId" class="control-label"></label>
+                <select asp-for="UrostomBag.ColorId" asp-items="@Model.ColorList" class="form-control"></select>
+                <span asp-validation-for="UrostomBag.ColorId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.UrostomBagSizeId" class="control-label"></label>
+                <select asp-for="UrostomBag.UrostomBagSizeId" asp-items="@Model.UrostomBagSizeList" class="form-control"></select>
+                <span asp-validation-for="UrostomBag.UrostomBagSizeId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/UrostomBag/@Model.UrostomBag.Image" alt="تصویر کیسه یورستومی" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="UrostomBag.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="UrostomBag.Description" class="form-control"></textarea>
+                <span asp-validation-for="UrostomBag.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.UrostomBag.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

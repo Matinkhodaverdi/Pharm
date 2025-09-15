@@ -1,0 +1,88 @@
+﻿@using Pharm.Models.Models.Category
+@model IEnumerable<CountryCategory>
+
+@{
+    ViewData["Title"] = "لیست کشور ساخت ";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<partial name="_Notification"></partial>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="title pull-right">لیست کشور ساخت </h5>
+                       
+                    </div>
+                    <div class="title pull-right mr-3 mt-3 ">
+                        <a asp-controller="CountryCategory" asp-action="Create" class="btn btn-success"> <i class="fa fa-plus"></i> ایجاد کشور ساخت جدید</a>
+
+
+                    </div>
+                    
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Name)
+                                    </th>
+
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Name)
+                                        </td>
+
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm"><i class="fa fa-edit"></i></a>
+                                            &nbsp;
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm"><i class="fa fa-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                    <partial name="_Paged" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

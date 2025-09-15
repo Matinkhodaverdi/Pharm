@@ -1,0 +1,44 @@
+﻿@using Pharm.Models.Models.ShoppingCart
+@model ShoppingCartMuscleMollage
+@{
+    ViewData["Title"] = "جزئیات محصول";
+    Layout = "~/Areas/Customer/Views/Shared/_Layout.cshtml";
+}
+
+<section class="ftco-section">
+    <div class="container">
+        <form method="post">
+            <div class="row">
+
+                <input hidden asp-for="MuscleMollageId" />
+
+                <div class="col-lg-6 mb-5 ftco-animate">
+                    <a href="#" class="image-popup"><img src="~/images/muscleMollage/@Model.MuscleMollage.Image" class="img-fluid" style="width:320px;height:385px;margin-right:200px; margin-top:50px;" alt="تصویر ترازو"></a>
+                </div>
+                <div class="col-lg-6 product-details pl-md-5 ftco-animate">
+                    <h3>@Model.MuscleMollage.Name</h3>
+
+                    <p class="price"> قیمت: <span style="color: #e02323; font-weight:700; margin-bottom:25px;">@Model.MuscleMollage.Price.ToString("#,000") تومان</span></p>
+                    <p style="width:500px; line-height:25px; color: #333;">
+                        @Model.MuscleMollage.Description
+
+                    </p>
+                    <div class="row mt-4">
+
+                        <div class="w-100"></div>
+                        <div class="row pl-2">
+                            <div class="col-4" style="font-weight:600; color: #e02323;"><h6>چه تعدادی نیاز داری؟</h6></div>
+                            <div class="col-8"><input asp-for="Count" class="form-control" /></div>
+                        </div>
+                        <br />
+                        <div class="text-left">
+                            <button type="submit" class="btn btn-outline-primary text-uppercase" style="margin-bottom:35px; margin-top:15px;"> اضافه به سبد خرید </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+

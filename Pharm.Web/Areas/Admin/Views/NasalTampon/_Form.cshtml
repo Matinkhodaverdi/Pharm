@@ -1,0 +1,94 @@
+﻿@using Pharm.Models.ViewModels
+@model NasalTamponVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="NasalTampon.Id" hidden />
+    <input asp-for="NasalTampon.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Name" class="control-label"></label>
+                <input asp-for="NasalTampon.Name" class="form-control" />
+                <span asp-validation-for="NasalTampon.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Price" class="control-label"></label>
+                <input asp-for="NasalTampon.Price" class="form-control" />
+                <span asp-validation-for="NasalTampon.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Length" class="control-label"></label>
+                <input asp-for="NasalTampon.Length" class="form-control" />
+                <span asp-validation-for="NasalTampon.Length" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Width" class="control-label"></label>
+                <input asp-for="NasalTampon.Width" class="form-control" />
+                <span asp-validation-for="NasalTampon.Width" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Gender" class="control-label"></label>
+                <input asp-for="NasalTampon.Gender" class="form-control" />
+                <span asp-validation-for="NasalTampon.Gender" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.CountryCategoryId" class="control-label"></label>
+                <select asp-for="NasalTampon.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="NasalTampon.CountryCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.BrandId" class="control-label"></label>
+                <select asp-for="NasalTampon.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="NasalTampon.BrandId" class="text-danger"></span>
+            </div>
+
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/nasalTampon/@Model.NasalTampon.Image" alt="تصویر تامپون بینی" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="NasalTampon.Ability" class="form-control"></textarea>
+                <span asp-validation-for="NasalTampon.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="NasalTampon.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="NasalTampon.Description" class="form-control"></textarea>
+                <span asp-validation-for="NasalTampon.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.NasalTampon.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

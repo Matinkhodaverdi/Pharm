@@ -1,0 +1,88 @@
+﻿@using Pharm.Models.ViewModels
+@model ProsthesisVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Prosthesis.Id" hidden />
+    <input asp-for="Prosthesis.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.Name" class="control-label"></label>
+                <input asp-for="Prosthesis.Name" class="form-control" />
+                <span asp-validation-for="Prosthesis.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.Price" class="control-label"></label>
+                <input asp-for="Prosthesis.Price" class="form-control" />
+                <span asp-validation-for="Prosthesis.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Prosthesis.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Prosthesis.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.Size" class="control-label"></label>
+                <input asp-for="Prosthesis.Size" class="form-control" />
+                <span asp-validation-for="Prosthesis.Size" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.OverallSize" class="control-label"></label>
+                <input asp-for="Prosthesis.OverallSize" class="form-control" />
+                <span asp-validation-for="Prosthesis.OverallSize" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.UnderbustSize" class="control-label"></label>
+                <input asp-for="Prosthesis.UnderbustSize" class="form-control" />
+                <span asp-validation-for="Prosthesis.UnderbustSize" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.BrandId" class="control-label"></label>
+                <select asp-for="Prosthesis.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Prosthesis.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.ProsthesisCategoryId" class="control-label"></label>
+                <select asp-for="Prosthesis.ProsthesisCategoryId" asp-items="@Model.ProsthesisCategoryList" class="form-control"></select>
+                <span asp-validation-for="Prosthesis.ProsthesisCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6  mb-3">
+                <label asp-for="Prosthesis.Description" class="control-label"></label>
+                <textarea rows="6" asp-for="Prosthesis.Description" class="form-control"></textarea>
+                <span asp-validation-for="Prosthesis.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Prosthesis.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/Prosthesis/@Model.Prosthesis.Image" alt="تصویر پروتز سینه" style="border:1px solid #999; border-radius:8px;" width="120" height="110" class="img-responsive mt-2" />
+            </div>
+
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.Prosthesis.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

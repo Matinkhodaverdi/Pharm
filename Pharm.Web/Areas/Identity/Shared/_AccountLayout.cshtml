@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta name="viewport" content="width=device-width" ,initial-scale="1.0" />
+    <title>فرم ثبت نام در ابزار نوین</title>
+    <link rel="stylesheet" href="assets/css/vendor/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/font/font-awesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/account.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <div>
+        <main >
+            
+            @RenderBody()
+        </main>
+
+
+       
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

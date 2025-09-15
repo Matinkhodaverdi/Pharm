@@ -1,0 +1,89 @@
+﻿@model IEnumerable<OstomyPowder>
+
+@{
+    ViewData["Title"] = "لیست پودر استومی ";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<partial name="_Notification"></partial>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="title pull-right">لیست پودر استومی </h5>
+
+                    </div>
+                    <div class="title pull-right mr-3 mt-3 ">
+                        <a asp-controller="OstomyPowder" asp-action="Upsert" class="btn btn-success"> <i class="fa fa-plus"></i> ایجاد پودر استومی  جدید</a>
+
+
+                    </div>
+
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.OstomyPowderSize.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Brand.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.CountryCategory.Name)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Number)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Price)
+                                    </th>
+
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                               <partial name="_List" model="@Model" />
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                    <partial name="_Paged" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

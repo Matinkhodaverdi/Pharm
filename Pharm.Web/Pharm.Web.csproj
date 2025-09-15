@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="6.0.35" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="6.0.35" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="6.0.23" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.35" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.18" />
+    <PackageReference Include="X.PagedList.Mvc.Core" Version="8.4.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pharm.DataAccess\Pharm.DataAccess.csproj" />
+    <ProjectReference Include="..\Pharm.Models\Pharm.Models.csproj" />
+    <ProjectReference Include="..\Pharm.Utility\Pharm.Utility.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\images\bloodSuger\" />
+    <Folder Include="wwwroot\images\lifts\" />
+    <Folder Include="wwwroot\images\fumigation\" />
+    <Folder Include="wwwroot\images\massage\" />
+    <Folder Include="wwwroot\images\bed\" />
+    <Folder Include="wwwroot\images\microneedlingPen\" />
+    <Folder Include="wwwroot\images\genSurgerys\" />
+    <Folder Include="wwwroot\images\glove\" />
+    <Folder Include="wwwroot\images\latex\" />
+    <Folder Include="wwwroot\images\handSanitizer\" />
+    <Folder Include="wwwroot\images\abslang\" />
+    <Folder Include="wwwroot\images\nasalTampon\" />
+    <Folder Include="wwwroot\images\epiduralNeedle\" />
+    <Folder Include="wwwroot\images\acupunctureNeedle\" />
+    <Folder Include="wwwroot\images\dressingGauze\" />
+    <Folder Include="wwwroot\images\eyeMollage\" />
+    <Folder Include="wwwroot\images\muscleMollage\" />
+    <Folder Include="wwwroot\images\mollageBreathing\" />
+    <Folder Include="wwwroot\images\dentalMollage\" />
+    <Folder Include="wwwroot\images\eCGPaper\" />
+    <Folder Include="wwwroot\images\patientMattress\" />
+    <Folder Include="wwwroot\images\washingSet\" />
+    <Folder Include="wwwroot\images\surface\" />
+    <Folder Include="wwwroot\images\nitrile\" />
+    <Folder Include="wwwroot\images\ostomyPowder\" />
+    <Folder Include="wwwroot\images\urostomBag\" />
+    <Folder Include="wwwroot\images\ostomyPaste\" />
+    <Folder Include="wwwroot\images\sutureThread\" />
+    <Folder Include="wwwroot\images\surgicalBra\" />
+    <Folder Include="wwwroot\images\slimmingBelt\" />
+    <Folder Include="wwwroot\images\prosthesis\" />
+    <Folder Include="wwwroot\images\tiolet\" />
+    <Folder Include="wwwroot\images\physiotherapy\" />
+    <Folder Include="wwwroot\images\oxygenGenerator\" />
+    <Folder Include="wwwroot\images\trolleys\" />
+    <Folder Include="wwwroot\images\wheelChair\" />
+    <Folder Include="wwwroot\images\thermometer\" />
+    <Folder Include="wwwroot\images\purification\" />
+    <Folder Include="wwwroot\images\pressure\" />
+    <Folder Include="wwwroot\images\optometry\" />
+    <Folder Include="wwwroot\images\scale\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Areas\Admin\Views\Scale\Index.cshtml" />
+    <None Include="Areas\Admin\Views\Scale\Upsert.cshtml" />
+    <None Include="Areas\Admin\Views\ThermometerCategory\Create.cshtml" />
+    <None Include="Areas\Admin\Views\ThermometerCategory\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\ThermometerCategory\Index.cshtml" />
+    <None Include="wwwroot\assets\font\flaticon\font\.DS_Store" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Areas\Customer\Views\Surfaces\_Paged.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

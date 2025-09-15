@@ -1,0 +1,80 @@
+﻿@using Pharm.Models.ViewModels
+@model EyeMollageVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="EyeMollage.Id" hidden />
+    <input asp-for="EyeMollage.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.Name" class="control-label"></label>
+                <input asp-for="EyeMollage.Name" class="form-control" />
+                <span asp-validation-for="EyeMollage.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.Price" class="control-label"></label>
+                <input asp-for="EyeMollage.Price" class="form-control" />
+                <span asp-validation-for="EyeMollage.Price" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.MollageCategoryId" class="control-label"></label>
+                <select asp-for="EyeMollage.MollageCategoryId" asp-items="@Model.MollageList" class="form-control"></select>
+                <span asp-validation-for="EyeMollage.MollageCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.BrandId" class="control-label"></label>
+                <select asp-for="EyeMollage.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="EyeMollage.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/EyeMollage/@Model.EyeMollage.Image" alt="تصویر مولاژ چشم" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="EyeMollage.Description" class="form-control"></textarea>
+                <span asp-validation-for="EyeMollage.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="EyeMollage.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="EyeMollage.Ability" class="form-control"></textarea>
+                <span asp-validation-for="EyeMollage.Ability" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.EyeMollage.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

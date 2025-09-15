@@ -1,0 +1,83 @@
+﻿@using Pharm.Models.ViewModels
+@model MuscleMollageVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="MuscleMollage.Id" hidden />
+    <input asp-for="MuscleMollage.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Name" class="control-label"></label>
+                <input asp-for="MuscleMollage.Name" class="form-control" />
+                <span asp-validation-for="MuscleMollage.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Price" class="control-label"></label>
+                <input asp-for="MuscleMollage.Price" class="form-control" />
+                <span asp-validation-for="MuscleMollage.Price" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.MollageCategoryId" class="control-label"></label>
+                <select asp-for="MuscleMollage.MollageCategoryId" asp-items="@Model.MollageList" class="form-control"></select>
+                <span asp-validation-for="MuscleMollage.MollageCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.BrandId" class="control-label"></label>
+                <select asp-for="MuscleMollage.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="MuscleMollage.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/muscleMollage/@Model.MuscleMollage.Image" alt="تصویر مولاژ عضلانی" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Guide" class="control-label"></label>
+                <textarea rows="3" asp-for="MuscleMollage.Guide" class="form-control"></textarea>
+                <span asp-validation-for="MuscleMollage.Guide" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="MuscleMollage.Description" class="form-control"></textarea>
+                <span asp-validation-for="MuscleMollage.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MuscleMollage.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="MuscleMollage.Ability" class="form-control"></textarea>
+                <span asp-validation-for="MuscleMollage.Ability" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.MuscleMollage.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

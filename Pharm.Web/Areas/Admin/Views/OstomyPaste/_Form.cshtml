@@ -1,0 +1,82 @@
+﻿@using Pharm.Models.ViewModels
+@model OstomyPasteVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="OstomyPaste.Id" hidden />
+    <input asp-for="OstomyPaste.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.Name" class="control-label"></label>
+                <input asp-for="OstomyPaste.Name" class="form-control" />
+                <span asp-validation-for="OstomyPaste.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.Price" class="control-label"></label>
+                <input asp-for="OstomyPaste.Price" class="form-control" />
+                <span asp-validation-for="OstomyPaste.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.CountryCategoryId" class="control-label"></label>
+                <select asp-for="OstomyPaste.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="OstomyPaste.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.Weigth" class="control-label"></label>
+                <input asp-for="OstomyPaste.Weigth" class="form-control" />
+                <span asp-validation-for="OstomyPaste.Weigth" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.BrandId" class="control-label"></label>
+                <select asp-for="OstomyPaste.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="OstomyPaste.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.OstomyPasteCategoryId" class="control-label"></label>
+                <select asp-for="OstomyPaste.OstomyPasteCategoryId" asp-items="@Model.OstomyPasteList" class="form-control"></select>
+                <span asp-validation-for="OstomyPaste.OstomyPasteCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/OstomyPaste/@Model.OstomyPaste.Image" alt="تصویر خمیر استومی " style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="OstomyPaste.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="OstomyPaste.Description" class="form-control"></textarea>
+                <span asp-validation-for="OstomyPaste.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.OstomyPaste.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

@@ -1,0 +1,88 @@
+﻿@using Pharm.Models.ViewModels
+@model FumigationVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Fumigation.Id" hidden />
+    <input asp-for="Fumigation.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Name" class="control-label"></label>
+                <input asp-for="Fumigation.Name" class="form-control" />
+                <span asp-validation-for="Fumigation.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Price" class="control-label"></label>
+                <input asp-for="Fumigation.Price" class="form-control" />
+                <span asp-validation-for="Fumigation.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Fumigation.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Fumigation.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Timer" class="control-label"></label>
+                <select asp-for="Fumigation.Timer" asp-items="@ViewBag.timer" class="form-control"></select>
+                <span asp-validation-for="Fumigation.Timer" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Time" class="control-label"></label>
+                <input asp-for="Fumigation.Time" class="form-control" />
+                <span asp-validation-for="Fumigation.Time" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.FumigationCategoryId" class="control-label"></label>
+                <select asp-for="Fumigation.FumigationCategoryId" asp-items="@Model.FumigationCategoryList" class="form-control"></select>
+                <span asp-validation-for="Fumigation.FumigationCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.BrandId" class="control-label"></label>
+                <select asp-for="Fumigation.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Fumigation.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Fumigation.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Fumigation.Description" class="form-control"></textarea>
+                <span asp-validation-for="Fumigation.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/fumigation/@Model.Fumigation.Image" alt="تصویر دستگاه بخور" style="border:1px solid #999; border-radius:8px;" width="160" height="130" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer">
+        @if (Model.Fumigation.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

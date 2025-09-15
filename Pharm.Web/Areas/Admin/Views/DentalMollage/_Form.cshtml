@@ -1,0 +1,80 @@
+﻿@using Pharm.Models.ViewModels
+@model DentalMollageVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="DentalMollage.Id" hidden />
+    <input asp-for="DentalMollage.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.Name" class="control-label"></label>
+                <input asp-for="DentalMollage.Name" class="form-control" />
+                <span asp-validation-for="DentalMollage.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.Price" class="control-label"></label>
+                <input asp-for="DentalMollage.Price" class="form-control" />
+                <span asp-validation-for="DentalMollage.Price" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.MollageCategoryId" class="control-label"></label>
+                <select asp-for="DentalMollage.MollageCategoryId" asp-items="@Model.MollageList" class="form-control"></select>
+                <span asp-validation-for="DentalMollage.MollageCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.BrandId" class="control-label"></label>
+                <select asp-for="DentalMollage.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="DentalMollage.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/DentalMollage/@Model.DentalMollage.Image" alt="تصویر مولاژ دندان" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="DentalMollage.Description" class="form-control"></textarea>
+                <span asp-validation-for="DentalMollage.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="DentalMollage.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="DentalMollage.Ability" class="form-control"></textarea>
+                <span asp-validation-for="DentalMollage.Ability" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.DentalMollage.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

@@ -1,0 +1,94 @@
+﻿@using Pharm.Models.ViewModels
+@model SurfaceVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Surface.Id" hidden />
+    <input asp-for="Surface.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.Name" class="control-label"></label>
+                <input asp-for="Surface.Name" class="form-control" />
+                <span asp-validation-for="Surface.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.Price" class="control-label"></label>
+                <input asp-for="Surface.Price" class="form-control" />
+                <span asp-validation-for="Surface.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.Volume" class="control-label"></label>
+                <input asp-for="Surface.Volume" class="form-control" />
+                <span asp-validation-for="Surface.Volume" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.SuitableFor" class="control-label"></label>
+                <input asp-for="Surface.SuitableFor" class="form-control" />
+                <span asp-validation-for="Surface.SuitableFor" class="text-danger"></span>
+            </div>
+
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.BrandId" class="control-label"></label>
+                <select asp-for="Surface.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Surface.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.TypeCategoryId" class="control-label"></label>
+                <select asp-for="Surface.TypeCategoryId" asp-items="@Model.TypeList" class="form-control"></select>
+                <span asp-validation-for="Surface.TypeCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Surface.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Surface.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Surface.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="Surface.Description" class="form-control"></textarea>
+                <span asp-validation-for="Surface.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+
+                <img src="~/images/Surface/@Model.Surface.Image" alt="تصویر  ضدعفونی کننده" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer">
+        @if (Model.Surface.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

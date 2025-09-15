@@ -1,0 +1,77 @@
+﻿@using Pharm.Models.ViewModels
+@model BloodSugarVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="BloodSugar.Id" hidden />
+    <input asp-for="BloodSugar.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.Name" class="control-label"></label>
+                <input asp-for="BloodSugar.Name" class="form-control" />
+                <span asp-validation-for="BloodSugar.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.Price" class="control-label"></label>
+                <input asp-for="BloodSugar.Price" class="form-control" />
+                <span asp-validation-for="BloodSugar.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.CountryCategoryId" class="control-label"></label>
+                <select asp-for="BloodSugar.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="BloodSugar.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.Specs" class="control-label"></label>
+                <input asp-for="BloodSugar.Specs" class="form-control" />
+                <span asp-validation-for="BloodSugar.Specs" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.BloodSugarCategoryId" class="control-label"></label>
+                <select asp-for="BloodSugar.BloodSugarCategoryId" asp-items="@Model.BloodSugarCategoryList" class="form-control"></select>
+                <span asp-validation-for="BloodSugar.BloodSugarCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.BrandId" class="control-label"></label>
+                <select asp-for="BloodSugar.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="BloodSugar.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.Description" class="control-label"></label>
+                <textarea rows="7" asp-for="BloodSugar.Description" class="form-control"></textarea>
+                <span asp-validation-for="BloodSugar.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="BloodSugar.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/bloodSuger/@Model.BloodSugar.Image" alt="تصویر دستگاه قندخون" style="border:1px solid #999; border-radius:8px;" width="200" height="120" class="img-responsive mt-2" />
+            </div>
+
+
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.BloodSugar.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

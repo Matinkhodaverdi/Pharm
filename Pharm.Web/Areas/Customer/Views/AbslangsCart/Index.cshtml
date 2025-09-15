@@ -1,0 +1,88 @@
+﻿@using Pharm.Models.ViewModels.ShoppingCartVM
+@model ShoppingCartAbslangVM
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Customer/Views/Shared/_Layout.cshtml";
+}
+
+<section class="ftco-section ftco-cart">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ftco-animate">
+                <div class="cart-list">
+                    <table class="table">
+                        <thead class="thead-primary">
+                            <tr class="text-center">
+                                <th>&nbsp;</th>
+                                <th>&nbsp;</th>
+                                <th>نام محصول</th>
+                                <th>قیمت</th>
+                                <th>تعداد</th>
+                                <th>جمع کل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ListCart)
+                            {
+                                <tr class="text-center">
+                                    <td class="product-remove"><a asp-action="remove" asp-route-cartId="@item.Id"><span class="ion-ios-close"></span></a></td>
+
+                                    <td class="image-prod">
+                                        <div class="img" style="background-image:url(images/abslang/@item.Abslang.Image);"></div>
+                                    </td>
+
+                                    <td class="product-name">
+                                        <h3>@item.Abslang.Name</h3>
+                                        <p><small>@Html.Raw(item.Abslang.Description)</small></p>
+                                    </td>
+
+                                    <td class="price">@item.Abslang.Price.ToString("#,000") تومان</td>
+
+                                    <td class="quantity">
+                                        <div class="input-group mb-3">
+                                            <input type="text" name="quantity" class="quantity form-control input-number"
+                                            value="1" min="1" max="100">
+                                        </div>
+                                    </td>
+
+                                    <td class="total">@item.Count تومان</td>
+                                </tr>
+                            }
+
+                                <!-- END TR-->
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-end">
+               
+               
+                <div class="col-lg-4 mt-5 cart-wrap ftco-animate">
+                    <div class="cart-total mb-3">
+                        <h3>صورت حساب</h3>
+                        <p class="d-flex">
+                            <span>جمع کل</span>
+                        <span>@Model.CartTotal تومان</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>هزینه ی تحویل</span>
+                            <span>100,000 تومان</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>تخفیف</span>
+                            <span>0.00 تومان</span>
+                        </p>
+                        <hr>
+                        <p class="d-flex total-price">
+                            <span>جمع کل</span>
+                        <span>@Model.CartTotal تومان</span>
+                        </p>
+                    </div>
+                    <p><a href="checkout.html" class="btn btn-primary py-3 px-4">پرداخت</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+

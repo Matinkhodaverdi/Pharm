@@ -1,0 +1,110 @@
+﻿@using Pharm.Models.ViewModels
+@model SurgicalBraVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="SurgicalBra.Id" hidden />
+    <input asp-for="SurgicalBra.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.Name" class="control-label"></label>
+                <input asp-for="SurgicalBra.Name" class="form-control" />
+                <span asp-validation-for="SurgicalBra.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+
+                <label asp-for="SurgicalBra.SurgicalBraCategoryId" class="control-label"></label>
+                <select asp-for="SurgicalBra.SurgicalBraCategoryId" class="form-control" asp-items="@Model.SurgicalBraCategoryList"></select>
+                <span asp-validation-for="SurgicalBra.SurgicalBraCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.ColorId" class="control-label"></label>
+                <select asp-for="SurgicalBra.ColorId" class="form-control" asp-items="@Model.ColorList"></select>
+                <span asp-validation-for="SurgicalBra.ColorId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.SizeCategoryId" class="control-label"></label>
+                <select asp-for="SurgicalBra.SizeCategoryId" asp-items="@Model.SizeList" class="form-control"></select>
+                <span asp-validation-for="SurgicalBra.SizeCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.AroundTheChestId" class="control-label"></label>
+                <select asp-for="SurgicalBra.AroundTheChestId" class="form-control" asp-items="@Model.AroundTheChestList"></select>
+                <span asp-validation-for="SurgicalBra.AroundTheChestId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.CountryCategoryId" class="control-label"></label>
+                <select asp-for="SurgicalBra.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="SurgicalBra.CountryCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.BrandId" class="control-label"></label>
+                <select asp-for="SurgicalBra.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="SurgicalBra.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.Price" class="control-label"></label>
+                <input asp-for="SurgicalBra.Price" class="form-control" />
+                <span asp-validation-for="SurgicalBra.Price" class="text-danger"></span>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="SurgicalBra.Ability" class="form-control"></textarea>
+                <span asp-validation-for="SurgicalBra.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="SurgicalBra.Description" class="form-control"></textarea>
+                <span asp-validation-for="SurgicalBra.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SurgicalBra.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+            <div class="col-6 mb-3">
+
+                <img src="~/images/SurgicalBra/@Model.SurgicalBra.Image" alt="تصویر سوتین بعداز جراحی" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.SurgicalBra.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

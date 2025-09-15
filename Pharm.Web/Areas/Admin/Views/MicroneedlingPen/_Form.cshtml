@@ -1,0 +1,79 @@
+﻿@using Pharm.Models.ViewModels
+@model MicroneedlingPenVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="MicroneedlingPen.Id" hidden />
+    <input asp-for="MicroneedlingPen.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.Name" class="control-label"></label>
+                <input asp-for="MicroneedlingPen.Name" class="form-control" />
+                <span asp-validation-for="MicroneedlingPen.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.Price" class="control-label"></label>
+                <input asp-for="MicroneedlingPen.Price" class="form-control" />
+                <span asp-validation-for="MicroneedlingPen.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.CountryCategoryId" class="control-label"></label>
+                <select asp-for="MicroneedlingPen.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="MicroneedlingPen.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.BrandId" class="control-label"></label>
+                <select asp-for="MicroneedlingPen.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="MicroneedlingPen.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="MicroneedlingPen.Description" class="form-control"></textarea>
+                <span asp-validation-for="MicroneedlingPen.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.Ability" class="control-label"></label>
+                <textarea rows="5" asp-for="MicroneedlingPen.Ability" class="form-control"></textarea>
+                <span asp-validation-for="MicroneedlingPen.Ability" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="MicroneedlingPen.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/MicroneedlingPen/@Model.MicroneedlingPen.Image" alt="تصویر قلم میکرونیدلینگ" style="border:1px solid #999; border-radius:8px;" width="160" height="130" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.MicroneedlingPen.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

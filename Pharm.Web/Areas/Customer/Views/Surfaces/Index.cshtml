@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Surface>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Customer/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-center text1"> ضدعفونی کننده</h1>
+<br />
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-3 ftco-animate mx-4" style="width:320px;">
+            <div class="product">
+                <a href="#" class="img-prod">
+                    <img class="img-fluid" src="~/images/surface/@item.Image" style="height:185px;" alt="تصویر ضدعفونی کننده">
+
+                    <div class="overlay"></div>
+                </a>
+                <div class="text py-3 pb-4 px-3 text-center">
+                    <h3><b>@item.Name</b></h3>
+
+                    <div class="d-flex">
+                        <div class="pricing">
+                            <p class="price"><span class="mr-4  py-4 price-dc"> @item.Price.ToString("#,000") تومان</span></p>
+                        </div>
+                    </div>
+                    <div class="bottom-area d-flex px-3">
+                        <div class="m-auto d-flex">
+
+                            <a asp-area="Customer" asp-controller="Surfaces" asp-action="SurfaceDetails" asp-route-surfaceId="@item.Id" class="btn btn-outline-primary mt-4">
+                                نمایش جزئیات محصول
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+<partial name="_Paged" />
+@* <div class="col text-center">
+    <div class="block-27">
+        <ul class="pagination pagination-sm m-0 float-right">
+            @Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new { page }),
+                     new X.PagedList.Web.Common.PagedListRenderOptions
+            {
+                LiElementClasses = new string[] { "page-item" },
+                PageClasses = new string[] { "page-link" }
+            })
+        </ul>
+    </div>
+</div> *@

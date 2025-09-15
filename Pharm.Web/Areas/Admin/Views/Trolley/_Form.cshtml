@@ -1,0 +1,85 @@
+﻿@using Pharm.Models.ViewModels
+@model TrolleyVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Trolley.Id" hidden />
+    <input asp-for="Trolley.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.Name" class="control-label"></label>
+                <input asp-for="Trolley.Name" class="form-control" />
+                <span asp-validation-for="Trolley.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.Price" class="control-label"></label>
+                <input asp-for="Trolley.Price" class="form-control" />
+                <span asp-validation-for="Trolley.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Trolley.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Trolley.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.ModelCategoryId" class="control-label"></label>
+                <select asp-for="Trolley.ModelCategoryId" asp-items="@Model.ModelCategoryList" class="form-control"></select>
+                <span asp-validation-for="Trolley.ModelCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.SizeCategoryId" class="control-label"></label>
+                <select asp-for="Trolley.SizeCategoryId" asp-items="@Model.SizeCategoryList" class="form-control"></select>
+                <span asp-validation-for="Trolley.SizeCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.TrolleyCategoryId" class="control-label"></label>
+                <select asp-for="Trolley.TrolleyCategoryId" asp-items="@Model.TrolleyCategoryList" class="form-control"></select>
+                <span asp-validation-for="Trolley.TrolleyCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.BrandId" class="control-label"></label>
+                <select asp-for="Trolley.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Trolley.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Trolley.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Trolley.Description" class="form-control"></textarea>
+                <span asp-validation-for="Trolley.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mt-3">
+                <img src="~/images/trolleys/@Model.Trolley.Image" alt="تصویر ترالی" style="border:1px solid #999; border-radius:8px;" width="200" height="120" class="img-responsive" />
+
+            </div>
+        </div>
+        <div class="card-footer">
+            @if (Model.Trolley.Id == 0)
+            {
+                <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+            }
+            else
+            {
+                <button type="submit" class="btn btn-success">ویرایش</button>
+            }
+
+            &nbsp;
+            <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+        </div>
+
+
+
+
+</form>

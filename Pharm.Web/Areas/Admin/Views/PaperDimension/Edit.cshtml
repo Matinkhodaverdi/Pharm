@@ -1,0 +1,64 @@
+﻿@using Pharm.Models.ViewModels
+@model PaperDimensionVM
+@{
+    ViewData["Title"] = "ویرایش ابعاد نوارکاغذی";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-12">
+                <!-- general form elements -->
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="title pull-right"> ویرایش ابعاد نوارکاغذی</h4>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form asp-action="Edit" method="post">
+                        <input asp-for="PaperDimension.Id" hidden />
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="PaperDimension.Length" class="control-label"></label>
+                                <input asp-for="PaperDimension.Length" class="form-control" />
+                                <span asp-validation-for="PaperDimension.Length" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="PaperDimension.Width" class="control-label"></label>
+                                <input asp-for="PaperDimension.Width" class="form-control" />
+                                <span asp-validation-for="PaperDimension.Width" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="PaperDimension.PaperChannelId" class="control-label"></label>
+                                <select asp-for="PaperDimension.PaperChannelId" class="form-control" asp-items="@Model.PaperChannelList"></select>
+                                <span asp-validation-for="PaperDimension.PaperChannelId" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-success">ذخیره</button>
+                            &nbsp;
+                            <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+                        </div>
+
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

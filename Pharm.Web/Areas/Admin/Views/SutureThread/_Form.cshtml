@@ -1,0 +1,93 @@
+﻿@using Pharm.Models.ViewModels
+@model SutureThreadVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="SutureThread.Id" hidden />
+    <input asp-for="SutureThread.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Name" class="control-label"></label>
+                <input asp-for="SutureThread.Name" class="form-control" />
+                <span asp-validation-for="SutureThread.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Price" class="control-label"></label>
+                <input asp-for="SutureThread.Price" class="form-control" />
+                <span asp-validation-for="SutureThread.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.CountryCategoryId" class="control-label"></label>
+                <select asp-for="SutureThread.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="SutureThread.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Gender" class="control-label"></label>
+                <input asp-for="SutureThread.Gender" class="form-control" />
+                <span asp-validation-for="SutureThread.Gender" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.BrandId" class="control-label"></label>
+                <select asp-for="SutureThread.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="SutureThread.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.ColorId" class="control-label"></label>
+                <select asp-for="SutureThread.ColorId" asp-items="@Model.ColorList" class="form-control"></select>
+                <span asp-validation-for="SutureThread.ColorId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="SutureThread.Ability" class="form-control"></textarea>
+                <span asp-validation-for="SutureThread.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="SutureThread.Description" class="form-control"></textarea>
+                <span asp-validation-for="SutureThread.Description" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="SutureThread.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+
+            </div>
+            <div class="col-6 mb-3">
+
+                <img src="~/images/SutureThread/@Model.SutureThread.Image" alt="تصویر نخ بخیه" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.SutureThread.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

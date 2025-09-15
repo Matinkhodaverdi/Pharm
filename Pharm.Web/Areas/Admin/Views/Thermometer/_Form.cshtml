@@ -1,0 +1,90 @@
+﻿@using Pharm.Models.ViewModels
+@model ThermometerVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Thermometer.Id" hidden />
+    <input asp-for="Thermometer.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Name" class="control-label"></label>
+                <input asp-for="Thermometer.Name" class="form-control" />
+                <span asp-validation-for="Thermometer.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Price" class="control-label"></label>
+                <input asp-for="Thermometer.Price" class="form-control" />
+                <span asp-validation-for="Thermometer.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Thermometer.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Thermometer.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Precision" class="control-label"></label>
+                <input asp-for="Thermometer.Precision" class="form-control" />
+                <span asp-validation-for="Thermometer.Precision" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Domain" class="control-label"></label>
+                <input asp-for="Thermometer.Domain" class="form-control" />
+                <span asp-validation-for="Thermometer.Domain" class="text-danger"></span>
+            </div>
+
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.BrandId" class="control-label"></label>
+                <select asp-for="Thermometer.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Thermometer.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.ThermometerCategoryId" class="control-label"></label>
+                <select asp-for="Thermometer.ThermometerCategoryId" asp-items="@Model.ThermometerCategoryList" class="form-control"></select>
+                <span asp-validation-for="Thermometer.ThermometerCategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Thermometer.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Thermometer.Description" class="form-control"></textarea>
+                <span asp-validation-for="Thermometer.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/thermometer/@Model.Thermometer.Image" alt="تصویر تب سنج " style="border:1px solid #999; border-radius:8px;" width="200" height="140" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        @if (Model.Thermometer.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

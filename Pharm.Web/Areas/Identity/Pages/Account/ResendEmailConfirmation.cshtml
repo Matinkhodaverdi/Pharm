@@ -1,0 +1,35 @@
+﻿@page
+@model ResendEmailConfirmationModel
+@{
+    ViewData["Title"] = "ارسال مجدد تایید ایمیل";
+    Layout = "~/Areas/Identity/Shared/_AccountLayout.cshtml";
+}
+
+<div class="account-container">
+    <div class="account-box">
+        <h2 class="text-center mb-4">ارسال مجدد تایید ایمیل</h2>
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-4">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+           
+
+            <input type="submit" value="ارسال مجدد" class="btn btn-success w-100 p-2" />
+            
+            <div class="text-center">
+                <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-black mt-3">بازگشت</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        Html.RenderPartial("_ValidationScriptsPartial");
+    }
+}
+
+

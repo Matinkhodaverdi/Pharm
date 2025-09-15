@@ -1,0 +1,95 @@
+﻿@using Pharm.Models.ViewModels
+@model ECGPaperVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="ECGPaper.Id" hidden />
+    <input asp-for="ECGPaper.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Name" class="control-label"></label>
+                <input asp-for="ECGPaper.Name" class="form-control" />
+                <span asp-validation-for="ECGPaper.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Price" class="control-label"></label>
+                <input asp-for="ECGPaper.Price" class="form-control" />
+                <span asp-validation-for="ECGPaper.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Length" class="control-label"></label>
+                <input asp-for="ECGPaper.Length" class="form-control" />
+                <span asp-validation-for="ECGPaper.Length" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Width" class="control-label"></label>
+                <input asp-for="ECGPaper.Width" class="form-control" />
+                <span asp-validation-for="ECGPaper.Width" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.CountryCategoryId" class="control-label"></label>
+                <select asp-for="ECGPaper.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="ECGPaper.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.BrandId" class="control-label"></label>
+                <select asp-for="ECGPaper.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="ECGPaper.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.PaperChannelId" class="control-label"></label>
+                <select asp-for="ECGPaper.PaperChannelId" asp-items="@Model.PaperChannelList" class="form-control"></select>
+                <span asp-validation-for="ECGPaper.PaperChannelId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+                <img src="~/images/eCGPaper/@Model.ECGPaper.Image" alt="تصویر کاغذ نوار قلب" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="ECGPaper.Description" class="form-control"></textarea>
+                <span asp-validation-for="ECGPaper.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ECGPaper.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="ECGPaper.Ability" class="form-control"></textarea>
+                <span asp-validation-for="ECGPaper.Ability" class="text-danger"></span>
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.ECGPaper.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

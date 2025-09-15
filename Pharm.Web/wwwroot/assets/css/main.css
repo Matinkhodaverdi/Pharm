@@ -1,0 +1,221 @@
+/*----------> fonts start <----------*/
+ @font-face {
+     font-family: 'shabnam';
+     font-style: normal;
+     font-weight: normal;
+     src: url('../fonts/shabnam-fa-num/Shabnam-Light-FD.eot');
+     src: url('../fonts/shabnam-fa-num/Shabnam-Light-FD.eot?#iefix') format('embedded-opentype'), 
+    /* IE6-8 */
+     url('../fonts/shabnam-fa-num/Shabnam-Light-FD.woff2') format('woff2'), 
+    /* FF39+,Chrome36+, Opera24+*/
+     url('../fonts/shabnam-fa-num/Shabnam-Light-FD.woff') format('woff'), 
+    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
+     url('../fonts/shabnam-fa-num/Shabnam-Light-FD.ttf') format('truetype');
+}
+/*----------> fonts end <----------*/
+
+
+body{
+    direction: rtl;
+    background-color: #eee;
+    font-family: 'shabnam';
+    font-size: 14px;
+    text-align: right;
+    overflow-x: hidden !important;
+}
+
+a,
+a:hover,
+a:active,
+a:focus{
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+button:focus{
+    outline: none;
+}
+
+.container{
+    max-width: 1400px;
+}
+
+.main-content{
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.auth-wrapper{
+    background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.border{
+    border-color: #eee !important;
+}
+
+
+.auth-wrapper .section-title{
+    position: relative;
+  padding: 0 15px;
+}
+
+.section-title h2{
+  font-size: 24px;
+  color: #1b7d9b;
+  position: relative;
+  display: inline-block;
+  padding-right: 16px;
+  padding-left: 10px;
+   height: 33px;
+  line-height: 33px;
+}
+
+form{
+    padding: 20px;
+  margin: 0 auto;
+  max-width: 380px;
+}
+
+.form-row-title:first-child{
+    margin-top: 0;
+}
+
+.form-row-title{
+    margin-top: 20px;
+}
+
+.form-row-title h3{
+    font-size: 16px;
+  color: #535252;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.form-row.with-icon{
+    position: relative;
+}
+
+.form-row .input-ui{
+ background-color: #f1f0f0;
+  border: 1px solid #eee;
+  width: 100%;
+  margin: auto;
+  height: 45px;
+  outline: none;
+  border-radius: 8px;
+}
+
+.form-row .input-ui:focus{
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+
+.form-row.with-icon i{
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b3b0b0;
+  font-size: 20px;
+}
+
+.custom-control-label{
+   padding-right: 30px;
+  padding-top: 2px;
+  cursor: pointer;
+}
+
+.custom-control-label::before,.custom-control-label::after{
+    right: 0;
+  left: auto;
+}
+
+.btn-primary-cm{
+  background-color: #128fa5;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+  outline: 0;
+  margin-top: 15px;
+}
+
+.btn-primary-cm i{
+   position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.btn-primary-cm::before{
+ content: "";
+  background-color: rgba(255,255,255,0.2);
+  width: 46px;
+  height: 140%;
+  position: absolute;
+  right: 0;
+  top: -10px;
+  border-radius: 60px 0 0 60px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary-cm:hover:before{
+    width: 110%;
+}
+
+.auth-wrapper .form-footer{
+   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 0;
+}
+
+
+.form-ui .form-footer a{
+color: #128fa5;
+border-bottom: 1px dashed #b6b5b5;
+font-size: 14px;
+font-weight: bold;
+}
+
+@media(min-width:1200px){
+  .main-content{
+    max-width: 1400px;
+  }
+}
+
+@media(max-width:1200px){
+  .main-content{
+    max-width: 100%;
+  }
+}
+
+@media(max-width:756px){
+  .form-ui form{
+    max-width: 100%;
+    padding: 10px;
+  }
+}
+
+@media(max-width:480px){
+  .title-wide h2{
+    font-size: 13px;
+    white-space: nowrap;
+    padding-left: 15px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+}
+
+

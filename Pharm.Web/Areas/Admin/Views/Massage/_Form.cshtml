@@ -1,0 +1,77 @@
+﻿@using Pharm.Models.ViewModels
+@model MassageVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Massage.Id" hidden />
+    <input asp-for="Massage.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.Name" class="control-label"></label>
+                <input asp-for="Massage.Name" class="form-control" />
+                <span asp-validation-for="Massage.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.Price" class="control-label"></label>
+                <input asp-for="Massage.Price" class="form-control" />
+                <span asp-validation-for="Massage.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Massage.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Massage.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.Control" class="control-label"></label>
+                <select asp-for="Massage.Control" asp-items="@ViewBag.control" class="form-control"></select>
+                <span asp-validation-for="Massage.Control" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.MassageCategoryId" class="control-label"></label>
+                <select asp-for="Massage.MassageCategoryId" asp-items="@Model.MassageCategoryList" class="form-control"></select>
+                <span asp-validation-for="Massage.MassageCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.BrandId" class="control-label"></label>
+                <select asp-for="Massage.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Massage.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.Description" class="control-label"></label>
+                <textarea rows="7" asp-for="Massage.Description" class="form-control"></textarea>
+                <span asp-validation-for="Massage.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Massage.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/massage/@Model.Massage.Image" alt="تصویر ماساژور" style="border:1px solid #999; border-radius:8px;" width="160" height="130" class="img-responsive mt-3" />
+
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.Massage.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

@@ -1,0 +1,90 @@
+﻿@using Pharm.Models.ViewModels
+@model LiftVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Lift.Id" hidden />
+    <input asp-for="Lift.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Name" class="control-label"></label>
+                <input asp-for="Lift.Name" class="form-control" />
+                <span asp-validation-for="Lift.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Price" class="control-label"></label>
+                <input asp-for="Lift.Price" class="form-control" />
+                <span asp-validation-for="Lift.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Lift.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Lift.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Weigth" class="control-label"></label>
+                <input asp-for="Lift.Weigth" class="form-control" />
+                <span asp-validation-for="Lift.Weigth" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.MaxWeigth" class="control-label"></label>
+                <input asp-for="Lift.MaxWeigth" class="form-control" />
+                <span asp-validation-for="Lift.MaxWeigth" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Control" class="control-label"></label>
+                <select asp-for="Lift.Control" asp-items="@ViewBag.control" class="form-control"></select>
+                <span asp-validation-for="Lift.Control" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.LiftCategoryId" class="control-label"></label>
+                <select asp-for="Lift.LiftCategoryId" asp-items="@Model.LiftCategoryList" class="form-control"></select>
+                <span asp-validation-for="Lift.LiftCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.BrandId" class="control-label"></label>
+                <select asp-for="Lift.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Lift.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Lift.Description" class="form-control"></textarea>
+                <span asp-validation-for="Lift.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Lift.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+                <img src="~/images/lifts/@Model.Lift.Image" alt="تصویر بالابر بیمار" style="border:1px solid #999; border-radius:8px;" width="160" height="130" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.Lift.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

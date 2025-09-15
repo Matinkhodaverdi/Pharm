@@ -1,0 +1,87 @@
+﻿@using Pharm.Models.ViewModels
+@model OptometryVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Optometry.Id" hidden />
+    <input asp-for="Optometry.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.Name" class="control-label"></label>
+                <input asp-for="Optometry.Name" class="form-control" />
+                <span asp-validation-for="Optometry.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.Price" class="control-label"></label>
+                <input asp-for="Optometry.Price" class="form-control" />
+                <span asp-validation-for="Optometry.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Optometry.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Optometry.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.Screen" class="control-label"></label>
+                <input asp-for="Optometry.Screen" class="form-control" />
+                <span asp-validation-for="Optometry.Screen" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.width" class="control-label"></label>
+                <input asp-for="Optometry.width" class="form-control" />
+                <span asp-validation-for="Optometry.width" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.OptometryCategoryId" class="control-label"></label>
+                <select asp-for="Optometry.OptometryCategoryId" asp-items="@Model.OptometryCategoryList" class="form-control"></select>
+                <span asp-validation-for="Optometry.OptometryCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.BrandId" class="control-label"></label>
+                <select asp-for="Optometry.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Optometry.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Optometry.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6  mb-3">
+                <label asp-for="Optometry.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Optometry.Description" class="form-control"></textarea>
+                <span asp-validation-for="Optometry.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/optometry/@Model.Optometry.Image" alt="تصویر بینایی سنجی" style="border:1px solid #999; border-radius:8px;" width="160" height="130" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.Optometry.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

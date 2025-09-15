@@ -1,0 +1,79 @@
+﻿@using Pharm.Models.ViewModels
+@model BedVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Bed.Id" hidden />
+    <input asp-for="Bed.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.Name" class="control-label"></label>
+                <input asp-for="Bed.Name" class="form-control" />
+                <span asp-validation-for="Bed.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.Price" class="control-label"></label>
+                <input asp-for="Bed.Price" class="form-control" />
+                <span asp-validation-for="Bed.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Bed.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Bed.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.BrandId" class="control-label"></label>
+                <select asp-for="Bed.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Bed.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.BedCategoryId" class="control-label"></label>
+                <select asp-for="Bed.BedCategoryId" asp-items="@Model.BedCategoryList" class="form-control"></select>
+                <span asp-validation-for="Bed.BedCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/Bed/@Model.Bed.Image" alt="تصویر تخت بیمار" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="Bed.Ability" class="form-control"></textarea>
+                <span asp-validation-for="Bed.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Bed.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="Bed.Description" class="form-control"></textarea>
+                <span asp-validation-for="Bed.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.Bed.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

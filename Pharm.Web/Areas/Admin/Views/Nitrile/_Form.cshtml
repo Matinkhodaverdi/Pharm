@@ -1,0 +1,91 @@
+﻿@using Pharm.Models.ViewModels
+@model NitrileVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Nitrile.Id" hidden />
+    <input asp-for="Nitrile.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Name" class="control-label"></label>
+                <input asp-for="Nitrile.Name" class="form-control" />
+                <span asp-validation-for="Nitrile.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Price" class="control-label"></label>
+                <input asp-for="Nitrile.Price" class="form-control" />
+                <span asp-validation-for="Nitrile.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Nitrile.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Nitrile.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Number" class="control-label"></label>
+                <input asp-for="Nitrile.Number" class="form-control" />
+                <span asp-validation-for="Nitrile.Number" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.BrandId" class="control-label"></label>
+                <select asp-for="Nitrile.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Nitrile.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.LatexCategoryId" class="control-label"></label>
+                <select asp-for="Nitrile.LatexCategoryId" asp-items="@Model.LatexCategoryList" class="form-control"></select>
+                <span asp-validation-for="Nitrile.LatexCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.SizeCategoryId" class="control-label"></label>
+                <select asp-for="Nitrile.SizeCategoryId" asp-items="@Model.SizeList" class="form-control"></select>
+                <span asp-validation-for="Nitrile.SizeCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/nitrile/@Model.Nitrile.Image" alt="تصویر دستکش نیتریل" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="Nitrile.Ability" class="form-control"></textarea>
+                <span asp-validation-for="Nitrile.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Nitrile.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="Nitrile.Description" class="form-control"></textarea>
+                <span asp-validation-for="Nitrile.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.Nitrile.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

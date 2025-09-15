@@ -1,0 +1,94 @@
+﻿@using Pharm.Models.ViewModels
+@model HandSanitizerVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="HandSanitizer.Id" hidden />
+    <input asp-for="HandSanitizer.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.Name" class="control-label"></label>
+                <input asp-for="HandSanitizer.Name" class="form-control" />
+                <span asp-validation-for="HandSanitizer.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.Price" class="control-label"></label>
+                <input asp-for="HandSanitizer.Price" class="form-control" />
+                <span asp-validation-for="HandSanitizer.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.Volume" class="control-label"></label>
+                <input asp-for="HandSanitizer.Volume" class="form-control" />
+                <span asp-validation-for="HandSanitizer.Volume" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.SuitableFor" class="control-label"></label>
+                <input asp-for="HandSanitizer.SuitableFor" class="form-control" />
+                <span asp-validation-for="HandSanitizer.SuitableFor" class="text-danger"></span>
+            </div>
+
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.BrandId" class="control-label"></label>
+                <select asp-for="HandSanitizer.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="HandSanitizer.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.TypeCategoryId" class="control-label"></label>
+                <select asp-for="HandSanitizer.TypeCategoryId" asp-items="@Model.TypeList" class="form-control"></select>
+                <span asp-validation-for="HandSanitizer.TypeCategoryId" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.CountryCategoryId" class="control-label"></label>
+                <select asp-for="HandSanitizer.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="HandSanitizer.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="HandSanitizer.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="HandSanitizer.Description" class="form-control"></textarea>
+                <span asp-validation-for="HandSanitizer.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+
+                <img src="~/images/handSanitizer/@Model.HandSanitizer.Image" alt="تصویر  ضدعفونی کننده" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer">
+        @if (Model.HandSanitizer.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

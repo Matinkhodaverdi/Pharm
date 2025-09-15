@@ -1,0 +1,91 @@
+﻿@using Pharm.Models.ViewModels
+@model LatexVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Latex.Id" hidden />
+    <input asp-for="Latex.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Name" class="control-label"></label>
+                <input asp-for="Latex.Name" class="form-control" />
+                <span asp-validation-for="Latex.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Price" class="control-label"></label>
+                <input asp-for="Latex.Price" class="form-control" />
+                <span asp-validation-for="Latex.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Latex.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Latex.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Number" class="control-label"></label>
+                <input asp-for="Latex.Number" class="form-control" />
+                <span asp-validation-for="Latex.Number" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.BrandId" class="control-label"></label>
+                <select asp-for="Latex.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Latex.BrandId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.LatexCategoryId" class="control-label"></label>
+                <select asp-for="Latex.LatexCategoryId" asp-items="@Model.LatexCategoryList" class="form-control"></select>
+                <span asp-validation-for="Latex.LatexCategoryId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.SizeCategoryId" class="control-label"></label>
+                <select asp-for="Latex.SizeCategoryId" asp-items="@Model.SizeList" class="form-control"></select>
+                <span asp-validation-for="Latex.SizeCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/Latex/@Model.Latex.Image" alt="تصویر دستکش لاتکس" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Ability" class="control-label"></label>
+                <textarea rows="3" asp-for="Latex.Ability" class="form-control"></textarea>
+                <span asp-validation-for="Latex.Ability" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Latex.Description" class="control-label"></label>
+                <textarea rows="3" asp-for="Latex.Description" class="form-control"></textarea>
+                <span asp-validation-for="Latex.Description" class="text-danger"></span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="card-footer">
+        @if (Model.Latex.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

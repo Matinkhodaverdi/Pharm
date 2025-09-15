@@ -1,0 +1,89 @@
+﻿@using Pharm.Models.ViewModels
+@model WheelchairVM
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="Wheelchair.Id" hidden />
+    <input asp-for="Wheelchair.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Name" class="control-label"></label>
+                <input asp-for="Wheelchair.Name" class="form-control" />
+                <span asp-validation-for="Wheelchair.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Price" class="control-label"></label>
+                <input asp-for="Wheelchair.Price" class="form-control" />
+                <span asp-validation-for="Wheelchair.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.CountryCategoryId" class="control-label"></label>
+                <select asp-for="Wheelchair.CountryCategoryId" asp-items="@Model.CountryList" class="form-control"></select>
+                <span asp-validation-for="Wheelchair.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Leg" class="control-label"></label>
+                <input asp-for="Wheelchair.Leg" class="form-control" />
+                <span asp-validation-for="Wheelchair.Leg" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.MaxWeight" class="control-label"></label>
+                <input asp-for="Wheelchair.MaxWeight" class="form-control" />
+                <span asp-validation-for="Wheelchair.MaxWeight" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Weight" class="control-label"></label>
+                <input asp-for="Wheelchair.Weight" class="form-control" />
+                <span asp-validation-for="Wheelchair.Weight" class="text-danger"></span>
+            </div>
+
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.CategoryWheelchairId" class="control-label"></label>
+                <select asp-for="Wheelchair.CategoryWheelchairId" asp-items="@Model.CategoryWheelchairList" class="form-control"></select>
+                <span asp-validation-for="Wheelchair.CategoryWheelchairId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.BrandId" class="control-label"></label>
+                <select asp-for="Wheelchair.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="Wheelchair.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="Wheelchair.Description" class="form-control"></textarea>
+                <span asp-validation-for="Wheelchair.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Wheelchair.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+                <img src="~/images/wheelChair/@Model.Wheelchair.Image" alt="تصویر ویلچر " style="border:1px solid #999; border-radius:8px;" width="200" height="140" class="img-responsive mt-4" />
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        @if (Model.Wheelchair.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>

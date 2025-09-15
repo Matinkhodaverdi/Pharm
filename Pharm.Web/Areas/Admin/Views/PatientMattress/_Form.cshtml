@@ -1,0 +1,88 @@
+﻿@using Pharm.Models.ViewModels
+@model PatientMattressVM
+
+
+<form asp-action="Upsert" method="post" enctype="multipart/form-data">
+    <input asp-for="PatientMattress.Id" hidden />
+    <input asp-for="PatientMattress.Image" hidden />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Name" class="control-label"></label>
+                <input asp-for="PatientMattress.Name" class="form-control" />
+                <span asp-validation-for="PatientMattress.Name" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Price" class="control-label"></label>
+                <input asp-for="PatientMattress.Price" class="form-control" />
+                <span asp-validation-for="PatientMattress.Price" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Weight" class="control-label"></label>
+                <input asp-for="PatientMattress.Weight" class="form-control" />
+                <span asp-validation-for="PatientMattress.Weight" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Dimensions" class="control-label"></label>
+                <input asp-for="PatientMattress.Dimensions" class="form-control" />
+                <span asp-validation-for="PatientMattress.Dimensions" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.CountryCategoryId" class="control-label"></label>
+                <select asp-for="PatientMattress.CountryCategoryId" asp-items="@Model.CountryCategoryList" class="form-control"></select>
+                <span asp-validation-for="PatientMattress.CountryCategoryId" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.BrandId" class="control-label"></label>
+                <select asp-for="PatientMattress.BrandId" asp-items="@Model.BrandList" class="form-control"></select>
+                <span asp-validation-for="PatientMattress.BrandId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Description" class="control-label"></label>
+                <textarea rows="5" asp-for="PatientMattress.Description" class="form-control"></textarea>
+                <span asp-validation-for="PatientMattress.Description" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Ability" class="control-label"></label>
+                <textarea rows="5" asp-for="PatientMattress.Ability" class="form-control"></textarea>
+                <span asp-validation-for="PatientMattress.Ability" class="text-danger"></span>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="PatientMattress.Image" class="control-label"></label>
+                <input name="file" type="file" class="form-control" />
+            </div>
+            <div class="col-6 mb-3">
+                <img src="~/images/patientMattress/@Model.PatientMattress.Image" alt="تصویر زیرانداز بیمار" style="border:1px solid #999; border-radius:8px;" width="100" height="100" class="img-responsive mt-4" />
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer">
+        @if (Model.PatientMattress.Id == 0)
+        {
+            <button type="submit" onclick="returnValidateInput" class="btn btn-success">ثبت</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">ویرایش</button>
+        }
+
+        &nbsp;
+        <a asp-action="Index" class="btn btn-danger">  برگشت <i class="icon-arrow-left5"></i></a>
+
+    </div>
+
+
+
+
+</form>
